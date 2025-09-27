@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Dark mode toggle -->
+    <div class="dark-mode-toggle">
+      <label>
+        🌙 Dark Mode
+        <input type="checkbox" id="dark-toggle">
+      </label>
+    </div>
+
+    <!-- Start Screen -->
+    <div class="screen active" id="start-screen">
+      <div class="image-container">
+        <img src="game time.png" alt="Quiz Image">
+      </div>
+      <button id="start-btn">Start Quiz</button>
+      <div class="developer">
+        <p>Developed by Janlee Estoy</p>
+      </div>
+    </div>
+    <!-- Subject Selection Screen -->
+    <div class="screen" id="subject-screen">
+      <h1>Select Subject</h1>
+      <div id="subject-buttons">
+      </div>
+      <div class="info">
+        <h2>
+          <span class="note">Note:</span> Each subject has 10 questions. Choose your difficulty level next.
+        </h2>
+      </div>
+    </div>
+
+    <!-- Difficulty Selection Screen -->
+    <div class="screen" id="difficulty-screen">
+      <h1>Select Difficulty</h1>
+      <div class="difficulty-select">
+        <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+        <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+        <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+      </div>
+      <div class="info">
+        <h2>
+          <span class="note">Note:</span> Difficulty affects scoring and time limits. Choose wisely!
+        </h2>
+      </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div class="screen" id="quiz-screen">
+      <h2 id="question-text">Question goes here</h2>
+
+      <div class="quiz-info">
+        <p>Question <span id="current-question">1</span> of <span id="total-questions">10</span></p>
+        <p>Score: <span id="score">0</span></p>
+        <p>Time Left: <span id="timer">15</span>s</p>
+      </div>
+
+      <div id="answers-container" class="answers-container"></div>
+      <div id="explanation" class="explanation hidden"></div>
+
+      <div class="progress-bar">
+        <div id="progress" class="progress"></div>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="screen">
+      <h1>Quiz Results</h1>
+      <div class="result-info">
+        <p>You scored <span id="final-score">0</span> out of <span id="max-score">10</span></p>
+        <div id="result-message">Good Job!</div>
+      </div>
+      <button id="restart-btn">Restart Subject</button>
+      <button id="choose-subject-btn">Choose Another Subject</button>
+    </div>
+
+  </div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Sounds -->
+  <audio id="correct-sound" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg"></audio>
+  <audio id="wrong-sound" src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg"></audio>
+  <audio id="timeup-sound" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+  <audio id="tick-sound" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
